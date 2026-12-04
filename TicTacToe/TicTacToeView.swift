@@ -9,7 +9,6 @@
 //  The board is a list of nine strings, one for each square.
 //
 //  WHAT IT DOES NOT DO YET
-//  A player can click a square that is already taken, and the mark changes.
 //  The game does not notice three in a row, so nobody ever wins.
 //  The game does not notice a full board.
 //  There is no button to start a new game.
@@ -126,11 +125,21 @@ struct TicTacToeView: View {
     // index is the square's index in the board list, from 0 to 8.
     func play(at index: Int) {
 
-        // Put the current player's mark on the square.
-        board[index] = currentPlayer
+        // Only an empty square can take a mark.
+        if board[index] == "" {
 
-        // Now it is the other player's turn.
-        switchPlayer()
+            // Put the current player's mark on the square.
+            board[index] = currentPlayer
+
+            // Now it is the other player's turn.
+            switchPlayer()
+
+            // Put the first message back.
+            message = "Click a square to put your mark there."
+        } else {
+            // The square is taken: tell the player.
+            message = "That square is taken. Click an empty square."
+        }
     }
 
     // Passes the turn to the other player.

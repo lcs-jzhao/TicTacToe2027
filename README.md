@@ -25,7 +25,6 @@ The first run takes a minute while Xcode builds the app. After that, the game op
 
 ## What the game does not do yet
 
-- A player can click a square that is already taken. The mark in that square changes.
 - The game does not notice three in a row, so nobody ever wins.
 - The game does not notice a full board. After nine clicks, the turns still change.
 - There is no button to start a new game. To play again, quit the game and run it again.
